@@ -1,0 +1,87 @@
+#background {
+    background-color: grey;
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+* {
+    font-family: 'Cabin', sans-serif;
+}
+
+.flex-container {
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color : beige;
+    border-radius: 20px;
+}
+
+.flex-container > p {
+    margin: 20px;
+    text-align: center;
+    line-height: 30px;
+    font-size: 10px;
+}
+
+.flex-container > div {
+    margin: 20px;
+    padding: 20px;
+    text-align: center;
+    line-height: 30px;
+}
+
+#generalDetails p, #periodDetails p, #regionDetails p {
+    font-size: 15px;
+    margin-bottom: 0px;
+}
+
+#myBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background-color:grey;
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 4px;
+}
+  
+#myBtn:hover {
+    background-color: #555;
+}
+
+#myBtn img{
+    width: 30px;
+}
+
+.btn {
+    text-align: center;
+    background: white;
+    box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 10px;
+    margin: 20px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover  {
+    background: rgb(153, 255, 0);
+}
+
+.center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+table, th, td {
+    border: 1px solid black;
+    padding: 10px;
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Weather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+    <link href="style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cabin&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button onclick="topFunction()" id="myBtn" title="Go to top"><img src="images/top.png"></button>
+    <div class="container" style="padding: 20px;">
+        <div>
+            <h1 style="text-align: center;">Singapore Weather</h1>
+            <p id="currentDate" style="text-align: center;"></p>
+        </div>
+    </div>
+    <div class="container" style="padding: 20px;">
+        <h2 style="text-align: center;margin: 20px;">Weather Forecast</h2>
+        <div id="details" class="flex-container">
+            <!-- General Details-->
+            <div id="generalDetails" class="flex-container">
+                <div style="background-color: lightgray;">
+                    <h3 id="forecast"></h3>
+                    <p>Forecast</p>
+                </div>
+                <div style="background-color: lightgray;">
+                    <h3 id="humidity"></h3>
+                    <p>Relative Humidity</p>
+                </div>
+                <div style="background-color: lightgray;">
+                    <h3 id="temperature"></h3>
+                    <p>Temperature</p>
+                </div>
+                <div style="background-color: lightgray;">
+                    <h3 id="wind"></h3>
+                    <h3 id="wind_direction"></h3>
+                    <p>Wind</p>
+                </div>
+            </div>
+            <!-- Period/Region Details -->
+            <div>
+                <a id="time1" class="btn"></a>
+                <a id="time2" class="btn"></a>
+                <a id="time3" class="btn"></a>
+            </div>
+            <div id="periodregion" style="display: none;margin-top: 0px;padding-top: 0px;">
+                <div id="periodDetails" class="flex-container" style="margin-bottom: 0px;padding-bottom: 0px;">
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="time" style="color: blue;"></h3>
+                        <p>Time Period</p>
+                    </div>
+                </div>
+                <div id="regionDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;">
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="west" style="color: blue;"></h3>
+                        <p>West</p>
+                    </div>
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="east" style="color: blue;"></h3>
+                        <p>East</p>
+                    </div>
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="central" style="color: blue;"></h3>
+                        <p>Central</p>
+                    </div>
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="south" style="color: blue;"></h3>
+                        <p>South</p>
+                    </div>
+                    <div style="background-color: lightskyblue;">
+                        <h3 id="north" style="color: blue;"></h3>
+                        <p>North</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container" style="padding: 20px;">
+        <h2 style="text-align: center;margin: 20px;">Air Quality</h2>
+        <div id="details" class="flex-container">
+            <div>
+                <a id="psi_24hr" class="btn">24hr PSI</a>
+                <a id="pm25_1hr" class="btn">1hr PM2.5</a>
+            </div>
+            <div id="psi" style="display: none;margin-top: 0px;padding-top: 0px;">
+                <div>
+                    <p style="text-align: center;margin: 20px;"><b>24hr PSI</b></p>
+                    <table class="center">
+                        <tr>
+                            <th>PSI Value</th>
+                            <th>Air Quality Descriptor</th>
+                          </tr>
+                          <tr>
+                            <td>0 - 50</td>
+                            <td>Good</td>
+                          </tr>
+                          <tr>
+                            <td>51 - 100</td>
+                            <td>Moderate</td>
+                          </tr>
+                          <tr>
+                            <td>101 - 200</td>
+                            <td>Unhealthy</td>
+                          </tr>
+                          <tr>
+                            <td>201 - 300</td>
+                            <td>Very Unhealthy</td>
+                          </tr>
+                          <tr>
+                            <td>Above 300</td>
+                            <td>Hazardous</td>
+                          </tr>
+                    </table>
+                </div>
+                <div id="periodDetails" class="flex-container" style="margin-bottom: 0px;padding-bottom: 0px;">
+                    <div style="background-color: aquamarine;">
+                        <h3 id="psi_time" style="color: darkgreen;"></h3>
+                        <p>Timestamp</p>
+                    </div>
+                </div>
+                <div id="regionDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;">
+                    <div style="background-color: aquamarine;">
+                        <table class="center">
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <h3 id="psi_north" style="color: darkgreen;"></h3>
+                                    <p>North</p>
+                                </th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <h3 id="psi_west" style="color: darkgreen;"></h3>
+                                    <p>West</p>
+                                </th>
+                                <th>
+                                    <h3 id="psi_central" style="color: darkgreen;"></h3>
+                                    <p>Central</p>
+                                </th>
+                                <th>
+                                    <h3 id="psi_east" style="color: darkgreen;"></h3>
+                                    <p>East</p>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <h3 id="psi_south" style="color: darkgreen;"></h3>
+                                    <p>South</p>
+                                </th>
+                                <th></th>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="pm25" style="display: none;margin-top: 0px;padding-top: 0px;">
+                <div>
+                    <p style="text-align: center;margin: 20px;"><b>1hr PM2.5</b></p>
+                    <table class="center">
+                        <tr>
+                            <th>1hr PM2.5 Reading</th>
+                            <th>Band</th>
+                            <th>Descriptor</th>
+                          </tr>
+                          <tr>
+                            <td>0 - 55</td>
+                            <td>1</td>
+                            <td>Normal</td>
+                          </tr>
+                          <tr>
+                            <td>56 - 150</td>
+                            <td>2</td>
+                            <td>Elevated</td>
+                          </tr>
+                          <tr>
+                            <td>0 - 55</td>
+                            <td>3</td>
+                            <td>High</td>
+                          </tr>
+                          <tr>
+                            <td>0 - 55</td>
+                            <td>4</td>
+                            <td>Very High</td>
+                          </tr>
+                    </table>
+                </div>
+                <div id="periodDetails" class="flex-container" style="margin-bottom: 0px;padding-bottom: 0px;">
+                    <div style="background-color: aquamarine;">
+                        <h3 id="air_time" style="color: darkgreen;"></h3>
+                        <p>Timestamp</p>
+                    </div>
+                </div>
+                <div id="regionDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;">
+                    <div style="background-color: aquamarine;">
+                        <table class="center">
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <h3 id="air_north" style="color: darkgreen;"></h3>
+                                    <p>North</p>
+                                </th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <h3 id="air_west" style="color: darkgreen;"></h3>
+                                    <p>West</p>
+                                </th>
+                                <th>
+                                    <h3 id="air_central" style="color: darkgreen;"></h3>
+                                    <p>Central</p>
+                                </th>
+                                <th>
+                                    <h3 id="air_east" style="color: darkgreen;"></h3>
+                                    <p>East</p>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <h3 id="air_south" style="color: darkgreen;"></h3>
+                                    <p>South</p>
+                                </th>
+                                <th></th>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container" style="padding: 20px;">
+        <h6 style="text-align: center;">Singapore Weather Application <b>© 2023 Keith Toh</b></h6>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        //Get the button
+        var mybutton = document.getElementById("myBtn");
+        
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function() {scrollFunction()};
+        
+        function scrollFunction() {
+          if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            mybutton.style.display = "block";
+          } else {
+            mybutton.style.display = "none";
+          }
+        }
+        
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+          document.body.scrollTop = 0;
+          document.documentElement.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
