@@ -11,11 +11,16 @@
     font-family: 'Cabin', sans-serif;
 }
 
+#air_quality, #weather_forecast, #regionDetails, #periodregion {
+    border-style: solid;
+    border-width: 3px;
+}
+
 .flex-container {
     justify-content: center;
     flex-wrap: wrap;
-    background-color : beige;
-    border-radius: 20px;
+    /* background-color : beige; */
+    flex-direction: row;
 }
 
 .flex-container > p {
@@ -26,7 +31,6 @@
 }
 
 .flex-container > div {
-    margin: 20px;
     padding: 20px;
     text-align: center;
     line-height: 30px;
@@ -64,10 +68,10 @@
 .btn {
     text-align: center;
     background: white;
-    box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.8);
-    border-radius: 15px;
-    padding: 10px;
-    margin: 20px;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.8), 0 -1px 2px 0 rgba(0, 0, 0, 0.8);
+    /* border-radius: 15px; */
+    /* padding: 10px;
+    margin: 20px; */
     cursor: pointer;
     text-decoration: none;
 }

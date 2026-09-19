@@ -6,6 +6,24 @@ let formatDay = days[currentDate.getDay()];
 let formatDate = currentDate.getDate() + " " + months[currentDate.getMonth()] + " " + currentDate.getFullYear();
 $("#currentDate").html(`Welcome! Today is ${formatDay}, ${formatDate}`);
 
+const aq_btn = document.getElementById("aq_btn")
+aq_btn.addEventListener("click", function(){
+    $("#air_quality").show()
+    $("#weather_forecast").hide()
+    $("#pm25").hide();
+    $("#psi").hide();
+    $("#periodregion").hide();
+});
+
+const wf_btn = document.getElementById("wf_btn")
+wf_btn.addEventListener("click", function(){
+    $("#weather_forecast").show()
+    $("#air_quality").hide()
+    $("#pm25").hide();
+    $("#psi").hide();
+    $("#periodregion").hide();
+});
+
 
 // retrieve data from api
 var settings_weather = {
@@ -173,7 +191,7 @@ $.ajax(settings_psi).done(function (response) {
         $("#psi_north").html("");
 
         var psi_time = (response.items[0].timestamp).split("T")
-        $("#psi_time").append(psi_time[0] + " " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
+        $("#psi_time").append("Last Updated: " + psi_time[0] + " " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
 
         var psi_west = response.items[0].readings.psi_twenty_four_hourly.west
         var psi_east = response.items[0].readings.psi_twenty_four_hourly.east
@@ -210,7 +228,7 @@ $.ajax(settings_pm25).done(function (response) {
         $("#air_north").html("");
 
         var air_time = (response.items[0].timestamp).split("T")
-        $("#air_time").append(air_time[0] + " " + (air_time[1]).split(":")[0] + (air_time[1]).split(":")[1] + "hrs");
+        $("#air_time").append("Last Updated: " + air_time[0] + " " + (air_time[1]).split(":")[0] + (air_time[1]).split(":")[1] + "hrs");
 
         var air_west = response.items[0].readings.pm25_one_hourly.west
         var air_east = response.items[0].readings.pm25_one_hourly.east
@@ -224,5 +242,4 @@ $.ajax(settings_pm25).done(function (response) {
         $("#air_south").append(air_south);
         $("#air_north").append(air_north);
     })
-
 });
