@@ -8,8 +8,18 @@ $("#currentDate").html(`Welcome! Today is ${formatDay}, ${formatDate}`);
 
 const aq_btn = document.getElementById("aq_btn")
 aq_btn.addEventListener("click", function(){
-    $("#air_quality").show()
-    $("#weather_forecast").hide()
+    if (aq_btn.textContent == "More details >") {
+        $("#air_quality").show()
+        $("#weather_forecast").hide()
+        $("#aq_btn").html("Close >")
+        $("#wf_btn").html("More details >")
+    }
+    else if (aq_btn.textContent == "Close >") {
+        $("#air_quality").hide()
+        $("#weather_forecast").hide()
+        $("#aq_btn").html("More details >")
+    }
+    
     $("#pm25").hide();
     $("#psi").hide();
     $("#periodregion").hide();
@@ -17,8 +27,19 @@ aq_btn.addEventListener("click", function(){
 
 const wf_btn = document.getElementById("wf_btn")
 wf_btn.addEventListener("click", function(){
-    $("#weather_forecast").show()
-    $("#air_quality").hide()
+
+    if (wf_btn.textContent == "More details >") {
+        $("#air_quality").hide()
+        $("#weather_forecast").show()
+        $("#aq_btn").html("More details >")
+        $("#wf_btn").html("Close >")
+    }
+    else if (wf_btn.textContent == "Close >") {
+        $("#air_quality").hide()
+        $("#weather_forecast").hide()
+        $("#wf_btn").html("More details >")
+    }
+
     $("#pm25").hide();
     $("#psi").hide();
     $("#periodregion").hide();
@@ -44,8 +65,10 @@ $.ajax(settings_weather).done(function (response) {
     var wind_high = response.items[0].general.wind.speed.high + "km/h"
     var wind_direction = response.items[0].general.wind.direction
 
+    $("#main_forecast").append(forecast);
     $("#forecast").append(forecast);
     $("#humidity").append(humidity_low, " - ", humidity_high);
+    $("#main_temperature").append(temp_low, " - ", temp_high);
     $("#temperature").append(temp_low, " - ", temp_high);
     $("#wind").append(wind_low, " - ", wind_high);
     $("#wind_direction").append("Direction: ", wind_direction);
@@ -171,13 +194,34 @@ $.ajax(settings_weather).done(function (response) {
 
 });
 
+
+// Pollutant Standards Index (PSI)
 var settings_psi = {
-    "url": "https://api.data.gov.sg/v1/environment/psi",
+    "url": "https://api-open.data.gov.sg/v2/real-time/api/psi",
     "method": "GET",
     "timeout": 0,
 };
   
 $.ajax(settings_psi).done(function (response) {
+
+    var psi_time = (response.data.items[0].timestamp).split("T")
+    $("#title_time").append("Air Quality at " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
+
+    var psi_west = response.data.items[0].readings.psi_twenty_four_hourly.west
+    var psi_east = response.data.items[0].readings.psi_twenty_four_hourly.east
+    var psi_central = response.data.items[0].readings.psi_twenty_four_hourly.central
+    var psi_south = response.data.items[0].readings.psi_twenty_four_hourly.south
+    var psi_north = response.data.items[0].readings.psi_twenty_four_hourly.north
+    
+    var psi_values = [psi_west, psi_east, psi_central, psi_south, psi_north]
+    var max = Math.max(...psi_values)
+    var min = Math.min(...psi_values)
+    var psi_range = min + " - " + max
+    $("#psi_range").append(psi_range)
+
+    var psi_desc = getPSIDescriptor(max)
+    $("#psi_desc").append("(" + psi_desc + ")")
+
 
     const psi_24hr = document.getElementById("psi_24hr")
     psi_24hr.addEventListener("click", function(){
@@ -190,31 +234,73 @@ $.ajax(settings_psi).done(function (response) {
         $("#psi_south").html("");
         $("#psi_north").html("");
 
-        var psi_time = (response.items[0].timestamp).split("T")
         $("#psi_time").append("Last Updated: " + psi_time[0] + " " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
-
-        var psi_west = response.items[0].readings.psi_twenty_four_hourly.west
-        var psi_east = response.items[0].readings.psi_twenty_four_hourly.east
-        var psi_central = response.items[0].readings.psi_twenty_four_hourly.central
-        var psi_south = response.items[0].readings.psi_twenty_four_hourly.south
-        var psi_north = response.items[0].readings.psi_twenty_four_hourly.north
 
         $("#psi_west").append(psi_west);
         $("#psi_east").append(psi_east);
         $("#psi_central").append(psi_central);
         $("#psi_south").append(psi_south);
         $("#psi_north").append(psi_north);
+
+        $("#psi_west").css('color', getPSIColour(psi_west));
+        $("#psi_east").css('color', getPSIColour(psi_east));
+        $("#psi_central").css('color', getPSIColour(psi_central));
+        $("#psi_south").css('color', getPSIColour(psi_south));
+        $("#psi_north").css('color', getPSIColour(psi_north));
+
     })
 
 });
 
+function getPSIColour(psi_value) {
+    if (psi_value <= 50)
+        return "green"
+    else if (psi_value <= 100)
+        return "cadetblue"
+    else if (psi_value <= 200)
+        return "orange"
+    else if (psi_value <= 300)
+        return "darkorange"
+    else return "red"
+}
+function getPSIDescriptor(psi_value) {
+    if (psi_value <= 50)
+        return "Good"
+    else if (psi_value <= 100)
+        return "Moderate"
+    else if (psi_value <= 200)
+        return "Unhealthy"
+    else if (psi_value <= 300)
+        return "Very Unhealthy"
+    else return "Hazardous"
+}
+
+
+// PM2.5
 var settings_pm25 = {
-    "url": "https://api.data.gov.sg/v1/environment/pm25",
+    "url": "https://api-open.data.gov.sg/v2/real-time/api/pm25",
     "method": "GET",
     "timeout": 0,
 };
   
 $.ajax(settings_pm25).done(function (response) {
+
+    var air_time = (response.data.items[0].timestamp).split("T")
+
+    var air_west = response.data.items[0].readings.pm25_one_hourly.west
+    var air_east = response.data.items[0].readings.pm25_one_hourly.east
+    var air_central = response.data.items[0].readings.pm25_one_hourly.central
+    var air_south = response.data.items[0].readings.pm25_one_hourly.south
+    var air_north = response.data.items[0].readings.pm25_one_hourly.north
+
+    var pm25_values = [air_west, air_east, air_central, air_south, air_north]
+    var max = Math.max(...pm25_values)
+    var min = Math.min(...pm25_values)
+    var pm25_range = min + " - " + max
+    $("#pm25_range").append(pm25_range)
+
+    var pm25_desc = getPM25Descriptor(max)
+    $("#pm25_desc").append("(" + pm25_desc + ")")
 
     const pm25_1hr = document.getElementById("pm25_1hr")
     pm25_1hr.addEventListener("click", function(){
@@ -227,14 +313,7 @@ $.ajax(settings_pm25).done(function (response) {
         $("#air_south").html("");
         $("#air_north").html("");
 
-        var air_time = (response.items[0].timestamp).split("T")
         $("#air_time").append("Last Updated: " + air_time[0] + " " + (air_time[1]).split(":")[0] + (air_time[1]).split(":")[1] + "hrs");
-
-        var air_west = response.items[0].readings.pm25_one_hourly.west
-        var air_east = response.items[0].readings.pm25_one_hourly.east
-        var air_central = response.items[0].readings.pm25_one_hourly.central
-        var air_south = response.items[0].readings.pm25_one_hourly.south
-        var air_north = response.items[0].readings.pm25_one_hourly.north
 
         $("#air_west").append(air_west);
         $("#air_east").append(air_east);
@@ -243,3 +322,13 @@ $.ajax(settings_pm25).done(function (response) {
         $("#air_north").append(air_north);
     })
 });
+
+function getPM25Descriptor(pm25_value) {
+    if (pm25_value <= 55)
+        return "Normal"
+    else if (pm25_value <= 150)
+        return "Elevated"
+    else if (pm25_value <= 250)
+        return "High"
+    else return "Very High"
+}

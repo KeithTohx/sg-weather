@@ -33,7 +33,7 @@
 .flex-container > div {
     padding: 20px;
     text-align: center;
-    line-height: 30px;
+    line-height: 20px;
 }
 
 #generalDetails p, #periodDetails p, #regionDetails p {
