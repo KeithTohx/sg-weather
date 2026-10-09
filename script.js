@@ -257,6 +257,9 @@ $.ajax(settings_weather).done(function (response) {
 
         $("#24hr_weather").css('background', '#ffffff')
         $("#4day_outlook").css('background', '#aaaaaa')
+        $("#period1").css('background', '#ffffff')
+        $("#period2").css('background', '#ffffff')
+        $("#period3").css('background', '#ffffff')
 
         $("#periodregion").hide();
     });

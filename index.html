@@ -49,11 +49,11 @@
     </div>
     <!-- Air Quality -->
     <div id="air_quality" class="flex-container" style="padding: 10px;display: none;">
-        <h2 style="text-align: center;margin: 10px;">Air Quality</h2>
-        <div>Refer to the 1-hr PM2.5 for immediate activities, and the 24-hr PSI forecast to plan ahead.</div>
+        <h2 style="text-align: center;margin: 10px;">Air Quality</h2> 
+        <div style="padding-top: 0px;">Refer to the 1-hr PM2.5 for immediate activities, and the 24-hr PSI forecast to plan ahead.</div>
         <div class="flex-container" style="text-align: center;display: flex;margin: 0px;padding: 0px;box-shadow: none;"> 
-            <div id="psi_24hr" class="btn">24-hr PSI</div>
-            <div id="pm25_1hr" class="btn">1-hr PM2.5</div> 
+            <a id="psi_24hr" class="btn">24-hr PSI</a>
+            <a id="pm25_1hr" class="btn">1-hr PM2.5</a> 
         </div> 
         <div id="psi" style="display: none;margin: 0px;padding: 0px;">
             <div id="regionDetails" class="flex-container" style="margin: 0px;padding: 0px;display: flex;box-shadow: none;">
@@ -195,16 +195,15 @@
     </div>
     <!-- Weather Forecast -->
     <div id="weather_forecast" class="flex-container" style="padding: 10px;display: none;">
-        <h2 style="text-align: center;margin: 10px;">Weather</h2>
+        <h2 style="text-align: center;margin: 10px;">Weather</h2> 
         <div class="flex-container" style="text-align: center;display: flex;margin: 0px;padding: 0px;box-shadow: none;"> 
-            <div id="24hr_weather" class="btn">24-hr Weather</div>
-            <div id="4day_outlook" class="btn">4-day Outlook</div> 
+            <a id="24hr_weather" class="btn">24-hr Weather</a>
+            <a id="4day_outlook" class="btn">4-day Outlook</a> 
         </div> 
         <div id="weather" style="display: none;margin: 0px;padding: 0px;">
             <div id="weatherDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
                 <div style="box-shadow: none;">
                     <!-- <h5>24-hr Weather</h5> -->
-                    <p id="weather_time" style="padding-bottom: 10px;"></p>
                     <div class="flex-container" style="text-align: center;display: flex;">
                         <a id="period1" class="btn"></a>
                         <a id="period2" class="btn"></a>
@@ -216,7 +215,7 @@
                                 <h5 id="time" style="margin-bottom: 0px;"></h5>
                             </div>
                         </div>
-                        <div id="regionDetails" class="flex-container" style="margin: 0px;padding-bottom: 20px;border-style: none;">
+                        <div id="regionDetails" class="flex-container" style="margin: 0px;padding-bottom: 10px;border-style: none;">
                             <table class="center">
                                 <tr>
                                     <td></td>
@@ -249,6 +248,7 @@
                                     <td></td>
                                 </tr>
                             </table>
+                            <p id="weather_time" style="margin: 0px;"></p>
                         </div>
                     </div>
                 </div>
@@ -258,7 +258,6 @@
             <div id="outlookDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
                 <div style="box-shadow: none;">
                     <!-- <h5>4-day Outlook</h5>  -->
-                    <p id="outlook_time" style="padding-bottom: 10px;"></p>
                     <table class="center">
                         <tr>
                             <td>
@@ -309,6 +308,7 @@
                             </td>
                         </tr>
                     </table>
+                    <p id="outlook_time"></p>
                 </div>
             </div>
         </div>
