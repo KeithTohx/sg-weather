@@ -204,9 +204,24 @@ $.ajax(settings_pm25).done(function (response) {
         $("#air_central").append(air_central);
         $("#air_south").append(air_south);
         $("#air_north").append(air_north);
+
+        $("#air_west").css('color', getPM25Colour(air_west));
+        $("#air_east").css('color', getPM25Colour(air_east));
+        $("#air_central").css('color', getPM25Colour(air_central));
+        $("#air_south").css('color', getPM25Colour(air_south));
+        $("#air_north").css('color', getPM25Colour(air_north));
     })
 });
 
+function getPM25Colour(pm25_value) {
+    if (pm25_value <= 55)
+        return "green"
+    else if (pm25_value <= 150)
+        return "orange"
+    else if (pm25_value <= 250)
+        return "darkorange"
+    else return "red"
+}
 function getPM25Descriptor(pm25_value) {
     if (pm25_value <= 55)
         return "Normal"
@@ -386,7 +401,7 @@ function convertPeriodText(periodText) {
         return "Afternoon"
     else if (textContent[1] == "am")
         return "Morning"
-    else if (textContent[1] == "pm")
+    else if (textContent[1] == "pm" || textContent[0] == "Midnight")
         return "Night"
 }
 
