@@ -132,10 +132,8 @@ $.ajax(settings_psi).done(function (response) {
 });
 
 function getPSIColour(psi_value) {
-    if (psi_value <= 50)
+    if (psi_value <= 100)
         return "green"
-    else if (psi_value <= 100)
-        return "cadetblue"
     else if (psi_value <= 200)
         return "rgb(250, 200, 0)"
     else if (psi_value <= 300)
@@ -143,10 +141,8 @@ function getPSIColour(psi_value) {
     else return "red"
 }
 function getPSIDescriptor(psi_value) {
-    if (psi_value <= 50)
-        return "Good"
-    else if (psi_value <= 100)
-        return "Moderate"
+    if (psi_value <= 100)
+        return "Good to Moderate"
     else if (psi_value <= 200)
         return "Unhealthy"
     else if (psi_value <= 300)
