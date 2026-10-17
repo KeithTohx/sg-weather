@@ -50,7 +50,6 @@
     <!-- Air Quality -->
     <div id="air_quality" class="flex-container" style="padding: 10px;display: none;">
         <h2 style="text-align: center;margin: 10px;">Air Quality</h2> 
-        <div style="padding-top: 0px;">Refer to the 1-hr PM2.5 for immediate activities, and the 24-hr PSI forecast to plan ahead.</div>
         <div class="flex-container" style="text-align: center;display: flex;margin: 0px;padding: 0px;box-shadow: none;"> 
             <a id="psi_24hr" class="btn">24-hr PSI</a>
             <a id="pm25_1hr" class="btn">1-hr PM2.5</a> 
@@ -58,7 +57,7 @@
         <div id="psi" style="display: none;margin: 0px;padding: 0px;">
             <div id="regionDetails" class="flex-container" style="margin: 0px;padding: 0px;display: flex;box-shadow: none;">
                 <div style="box-shadow: none;">
-                    <!-- <h5>24-hr PSI</h5> -->
+                    <h5>Past 24-hr Air Quality</h5>
                     <table class="center">
                         <tr>
                             <td></td>
@@ -100,14 +99,10 @@
                             <th>Air Quality Descriptor</th>
                         </tr>
                         <tr style="color: green;">
-                            <td>0 - 50</td>
-                            <td>Good</td>
+                            <td>0 - 100</td>
+                            <td>Good to Moderate</td>
                         </tr>
-                        <tr style="color: cadetblue;">
-                            <td>51 - 100</td>
-                            <td>Moderate</td>
-                        </tr>
-                        <tr style="color: orange;">
+                        <tr style="color: rgb(250, 200, 0);">
                             <td>101 - 200</td>
                             <td>Unhealthy</td>
                         </tr>
@@ -126,7 +121,7 @@
         <div id="pm25" style="display: none;margin: 0px;padding: 0px;">
             <div id="regionDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
                 <div style="box-shadow: none;">
-                    <!-- <h5>1-hr PM2.5</h5> --> 
+                    <h5>Current Air Quality</h5>
                     <table class="center">
                         <tr>
                             <td></td>
@@ -171,7 +166,7 @@
                             <td>0 - 55</td>
                             <td>Normal</td>
                         </tr>
-                        <tr style="color: orange;">
+                        <tr style="color: rgb(250, 200, 0);">
                             <td>56 - 150</td>
                             <td>Elevated</td>
                         </tr>

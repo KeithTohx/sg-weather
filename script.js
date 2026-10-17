@@ -137,7 +137,7 @@ function getPSIColour(psi_value) {
     else if (psi_value <= 100)
         return "cadetblue"
     else if (psi_value <= 200)
-        return "orange"
+        return "rgb(250, 200, 0)"
     else if (psi_value <= 300)
         return "darkorange"
     else return "red"
@@ -217,7 +217,7 @@ function getPM25Colour(pm25_value) {
     if (pm25_value <= 55)
         return "green"
     else if (pm25_value <= 150)
-        return "orange"
+        return "rgb(250, 200, 0)"
     else if (pm25_value <= 250)
         return "darkorange"
     else return "red"
