@@ -10,325 +10,77 @@
     <link href="https://fonts.googleapis.com/css2?family=Cabin&display=swap" rel="stylesheet">
 </head>
 <body>
-    <button onclick="topFunction()" id="myBtn" title="Go to top"><img src="images/top.png"></button>
     <div class="container">
-        <div style="padding: 10px;">
-            <!-- <h2 style="text-align: center;">Singapore Weather & Haze</h2> -->
-            <p id="currentDate" style="text-align: center;"></p>
+        <h2>Singapore Weather & Haze</h2>
+        <p id="currentDate" style="padding-bottom: 20px;"></p>
+        <div class="info-box">
+            <p>24-hour Weather Forecast</p>
+            <p id="weather_time" class="last-updated"></p>
+            <div class="buttons">
+                <span id="period1" class="btn"></span>
+                <span id="period2" class="btn"></span>
+                <span id="period3" class="btn"></span>
+            </div>
+            <div>
+                <p id="time"></p>
+                <div class="map-wrapper" id="map">
+                    <svg id="svg" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+            </div>
+        </div>
+        <div class="info-box">
+            <p>4-Day Outlook</p>
+            <p id="outlook_time" class="last-updated"></p>
+            <div class="flex-container">
+                <div class="card">
+                    <span id="day1" class="card-title"></span>
+                    <div>
+                        <p id="forecast_summary1"></p>
+                        <p id="temp1"></p>
+                        <p id="humidity1"></p>
+                        <p id="wind1"></p>
+                    </div>    
+                </div>
+                <div class="card">
+                    <span id="day2" class="card-title"></span>
+                    <div>
+                        <p id="forecast_summary2"></p>
+                        <p id="temp2"></p>
+                        <p id="humidity2"></p>
+                        <p id="wind2"></p>
+                    </div>  
+                </div>
+                <div class="card">
+                    <span id="day3" class="card-title"></span>
+                    <div>
+                        <p id="forecast_summary3"></p>
+                        <p id="temp3"></p>
+                        <p id="humidity3"></p>
+                        <p id="wind3"></p>
+                    </div>  
+                </div>
+                <div class="card">
+                    <span id="day4" class="card-title"></span>
+                    <div>
+                        <p id="forecast_summary4"></p>
+                        <p id="temp4"></p>
+                        <p id="humidity4"></p>
+                        <p id="wind4"></p>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <div class="info-box">
+            <p>Air Quality & Haze</p>
+            <div id="btn">
+                <a id="haze" class="btn" href="https://keithtohx.github.io/sg-haze/" target="_blank">Click Here to Visit Haze Website</a>
+            </div>
         </div>
     </div> 
-    <div class="flex-container" style="text-align: center;display: flex;">
-        <table>
-            <tr style="vertical-align: top;">
-                <td>
-                    <b><p id="title_time"></p></b> 
-                    <p style="margin-bottom: 0px;">24-hr PSI</p>
-                    <h2 id="psi_range" style="margin-bottom: 0px;"></h2>
-                    <p id="psi_desc" style="margin-bottom: 0px;"></p>
-                    <br>
-                    <p style="margin-bottom: 0px;">1-hr PM2.5</p>
-                    <h2 id="pm25_range" style="margin-bottom: 0px;"></h2>
-                    <p id="pm25_desc" style="margin-bottom: 0px;"></p>
-                </td>
-                <td>
-                    <b><p>24-hr Weather Forecast</p></b>
-                    <h5 id="forecast"></h5>
-                    <p style="margin-bottom: 0px;">Temperature</p>
-                    <h5 id="temperature"></h5>
-                    <p style="margin-bottom: 0px;">Humidity</p>
-                    <h5 id="humidity"></h5>
-                    <p style="margin-bottom: 0px;">Wind</p>
-                    <h5 id="wind"></h5>
-                </td>
-            </tr>
-            <tr>
-                <td><i><a id="aq_btn">More details ></a></i></td>
-                <td><i><a id="wf_btn">More details ></a></i></td>
-            </tr>
-        </table>
-    </div>
-    <!-- Air Quality -->
-    <div id="air_quality" class="flex-container" style="padding: 10px;display: none;">
-        <h2 style="text-align: center;margin: 10px;">Air Quality</h2> 
-        <div class="flex-container" style="text-align: center;display: flex;margin: 0px;padding: 0px;box-shadow: none;"> 
-            <a id="psi_24hr" class="btn">24-hr PSI</a>
-            <a id="pm25_1hr" class="btn">1-hr PM2.5</a> 
-        </div> 
-        <div id="psi" style="display: none;margin: 0px;padding: 0px;">
-            <div id="regionDetails" class="flex-container" style="margin: 0px;padding: 0px;display: flex;box-shadow: none;">
-                <div style="box-shadow: none;">
-                    <h5>Past 24-hr Air Quality</h5>
-                    <table class="center">
-                        <tr>
-                            <td></td>
-                            <td>
-                                <h2 id="psi_north"></h2>
-                                <p>North</p>
-                            </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <h2 id="psi_west"></h2>
-                                <p>West</p>
-                            </td>
-                            <td>
-                                <h2 id="psi_central"></h2>
-                                <p>Central</p>
-                            </td>
-                            <td>
-                                <h2 id="psi_east"></h2>
-                                <p>East</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>
-                                <h2 id="psi_south"></h2>
-                                <p>South</p>
-                            </td>
-                            <td></td>
-                        </tr>
-                    </table>
-                    <p id="psi_time"></p>
-                </div>
-                <div style="box-shadow: none;">
-                    <table class="center">
-                        <tr>
-                            <th>PSI Value</th>
-                            <th>Air Quality Descriptor</th>
-                        </tr>
-                        <tr style="color: green;">
-                            <td>0 - 100</td>
-                            <td>Good to Moderate</td>
-                        </tr>
-                        <tr style="color: rgb(250, 200, 0);">
-                            <td>101 - 200</td>
-                            <td>Unhealthy</td>
-                        </tr>
-                        <tr style="color: darkorange;">
-                            <td>201 - 300</td>
-                            <td>Very Unhealthy</td>
-                        </tr>
-                        <tr style="color: red;">
-                            <td>Above 300</td>
-                            <td>Hazardous</td>
-                            </tr>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div id="pm25" style="display: none;margin: 0px;padding: 0px;">
-            <div id="regionDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
-                <div style="box-shadow: none;">
-                    <h5>Current Air Quality</h5>
-                    <table class="center">
-                        <tr>
-                            <td></td>
-                            <td>
-                                <h2 id="air_north"></h2>
-                                <p>North</p>
-                            </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <h2 id="air_west"></h2>
-                                <p>West</p>
-                            </td>
-                            <td>
-                                <h2 id="air_central"></h2>
-                                <p>Central</p>
-                            </td>
-                            <td>
-                                <h2 id="air_east"></h2>
-                                <p>East</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>
-                                <h2 id="air_south"></h2>
-                                <p>South</p>
-                            </td>
-                            <td></td>
-                        </tr>
-                    </table>
-                    <p id="air_time"></p>
-                </div>
-                <div style="box-shadow: none;">
-                    <table class="center">
-                        <tr>
-                            <th>Reading</th>
-                            <th>Descriptor</th>
-                        </tr>
-                        <tr style="color: green;">
-                            <td>0 - 55</td>
-                            <td>Normal</td>
-                        </tr>
-                        <tr style="color: rgb(250, 200, 0);">
-                            <td>56 - 150</td>
-                            <td>Elevated</td>
-                        </tr>
-                        <tr style="color: darkorange;">
-                            <td>151 - 250</td>
-                            <td>High</td>
-                        </tr>
-                        <tr style="color: red;">
-                            <td>Above 250</td>
-                            <td>Very High</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Weather Forecast -->
-    <div id="weather_forecast" class="flex-container" style="padding: 10px;display: none;">
-        <h2 style="text-align: center;margin: 10px;">Weather</h2> 
-        <div class="flex-container" style="text-align: center;display: flex;margin: 0px;padding: 0px;box-shadow: none;"> 
-            <a id="24hr_weather" class="btn">24-hr Forecast</a>
-            <a id="4day_outlook" class="btn">4-day Outlook</a> 
-        </div> 
-        <div id="weather" style="display: none;margin: 0px;padding: 0px;">
-            <div id="weatherDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
-                <div style="box-shadow: none;">
-                    <!-- <h5>24-hr Weather</h5> -->
-                    <div class="flex-container" style="text-align: center;display: flex;">
-                        <a id="period1" class="btn"></a>
-                        <a id="period2" class="btn"></a>
-                        <a id="period3" class="btn"></a>
-                    </div>
-                    <div id="periodregion" style="display: none;margin: 0px;padding: 0px;">
-                        <div id="periodDetails" class="flex-container" style="margin-bottom: 0px;padding-bottom: 0px;">
-                            <div>
-                                <h5 id="time" style="margin-bottom: 0px;"></h5>
-                            </div>
-                        </div>
-                        <div id="regionDetails" class="flex-container" style="margin: 0px;padding-bottom: 10px;border-style: none;">
-                            <table class="center">
-                                <tr>
-                                    <td></td>
-                                    <td>
-                                        <h5 id="north"></h5>
-                                        <p>North</p>
-                                    </td>
-                                    <td></td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <h5 id="west"></h5>
-                                        <p>West</p>
-                                    </td>
-                                    <td>
-                                        <h5 id="central"></h5>
-                                        <p>Central</p>
-                                    </td>
-                                    <td>
-                                        <h5 id="east"></h5>
-                                        <p>East</p>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td></td>
-                                    <td>
-                                        <h5 id="south"></h5>
-                                        <p>South</p>
-                                    </td>
-                                    <td></td>
-                                </tr>
-                            </table>
-                            <p id="weather_time" style="margin: 0px;"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="outlook" style="display: none;margin: 0px;padding: 0px;">
-            <div id="outlookDetails" class="flex-container" style="margin-top: 0px;padding-top: 0px;display: flex;">
-                <div style="box-shadow: none;">
-                    <!-- <h5>4-day Outlook</h5>  -->
-                    <table class="center">
-                        <tr>
-                            <td>
-                                <h5 id="day1"></h5>
-                                <p id="forecast1"></p>
-                            </td>
-                            <td>
-                                <p id="forecast_summary1"></p>
-                                <p id="temp1"></p>
-                                <p id="humidity1"></p>
-                                <p id="wind1"></p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <h5 id="day2"></h5>
-                                <p id="forecast2"></p>
-                            </td>
-                            <td>
-                                <p id="forecast_summary2"></p>
-                                <p id="temp2"></p>
-                                <p id="humidity2"></p>
-                                <p id="wind2"></p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <h5 id="day3"></h5>
-                                <p id="forecast3"></p>
-                            </td>
-                            <td>
-                                <p id="forecast_summary3"></p>
-                                <p id="temp3"></p>
-                                <p id="humidity3"></p>
-                                <p id="wind3"></p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <h5 id="day4"></h5>
-                                <p id="forecast4"></p>
-                            </td>
-                            <td>
-                                <p id="forecast_summary4"></p>
-                                <p id="temp4"></p>
-                                <p id="humidity4"></p>
-                                <p id="wind4"></p> 
-                            </td>
-                        </tr>
-                    </table>
-                    <p id="outlook_time"></p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container" style="padding: 20px;margin-top: 30px;">
-        
-    </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
     <script src="script.js"></script>
-    <script>
-        //Get the button
-        var mybutton = document.getElementById("myBtn");
-        
-        // When the user scrolls down 20px from the top of the document, show the button
-        window.onscroll = function() {scrollFunction()};
-        
-        function scrollFunction() {
-          if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            mybutton.style.display = "block";
-          } else {
-            mybutton.style.display = "none";
-          }
-        }
-        
-        // When the user clicks on the button, scroll to the top of the document
-        function topFunction() {
-          document.body.scrollTop = 0;
-          document.documentElement.scrollTop = 0;
-        }
-    </script>
 </body>
 </html>

@@ -1,84 +1,139 @@
-#background {
-    background-color: grey;
-    width: fit-content;
-    height: fit-content;
-    display: flex;
-    padding: 10px;
-    margin-top: 10px;
+body {
+    background: whitesmoke;
 }
 
 * {
     font-family: 'Cabin', sans-serif;
 }
 
-#air_quality, #weather_forecast, #regionDetails, #periodregion, #weatherDetails, #outlookDetails {
+.container {
+    max-width: 750px;
+    padding: 20px;
+}
+
+.info-box {
+    padding: 12px;
+    background-color: white;
+    border-radius: 22px;
+    box-shadow: 0 2px 2px 0 grey, 0 -1px 2px 0 grey;
+    margin-bottom: 20px;
+}
+
+.card {
+    text-align: left;
+    background: white;
+    border-radius: 10px;
     border-style: solid;
-    border-width: 3px;
+    border-color: grey;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+p { 
+    font-size: 1rem;
+    margin-bottom: 0.3rem; 
+}
+
+.card > div { padding: 10px; }
+
+.card-title {
+    background: skyblue;
+    padding: 10px;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.last-updated {
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.buttons {
+    display: flex;
+}
+
+.btn {
+    width: 25%;
+    background: beige;
+    cursor: pointer;
+    margin-right: 10px;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: grey;
+    font-size: 0.8rem;
 }
 
 .flex-container {
     justify-content: center;
     flex-wrap: wrap;
-    /* background-color : beige; */
     flex-direction: row;
 }
 
-.flex-container > p {
-    margin: 20px;
-    text-align: center;
-    line-height: 30px;
-    font-size: 10px;
-}
-
-.flex-container > div {
-    padding: 20px;
-    text-align: center;
-    line-height: 20px;
-}
-
-#generalDetails p, #periodDetails p, #regionDetails p, #weatherDetails p, #outlookDetails p {
-    font-size: 15px;
+#time {
     margin-bottom: 0px;
+    font-size: 0.8rem;
 }
 
-#myBtn {
-    display: none;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 99;
-    font-size: 10px;
-    border: none;
-    outline: none;
-    background-color:grey;
-    color: white;
-    cursor: pointer;
+#haze { width: fit-content; }
+
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    aspect-ratio: 1000 / 750;    
+    container-type: inline-size;
+}
+
+#svg { 
+    width: 100%; 
+    height: 100%; 
+    display: block; 
     padding: 10px;
-    border-radius: 4px;
-}
-  
-#myBtn:hover {
-    background-color: #555;
 }
 
-#myBtn img{
-    width: 20px;
+.region {
+    fill: #dbeafe;
+    stroke: #2563eb;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.region:hover { fill: #bfdbfe; }
+
+.region-box {
+    position: absolute;
+    transform: translate(-50%, -50%);   /* centre the box on its point */
+    box-sizing: border-box;
+    min-width: 16cqw;
+    padding: 0.6cqw 0.9cqw;
+    background: rgba(250, 250, 250, 0.95);
+    border-radius: 0.8cqw;
+    box-shadow: 0 2px 2px 0 grey, 0 -1px 2px 0 grey;
+    font-size: clamp(0.8rem, 1.5cqw, 15px);
+    line-height: 1.3;
+    color: #111;
 }
 
-.btn {
-    text-align: center;
-    background: white;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.8), 0 -1px 2px 0 rgba(0, 0, 0, 0.8);
-    /* border-radius: 15px; */
-    /* padding: 10px;
-    margin: 20px; */
-    cursor: pointer;
-    text-decoration: none;
+.region-box > p {
+    font-size: 0.8rem;
 }
 
-/* .btn:hover  {
-    background: rgb(153, 255, 0);
-} */
+.content > p { 
+    font-size: 0.7rem;
+}
+
+.area {
+    fill: #cbd5e1;              /* pick any single colour */
+    stroke: #cbd5e1;            /* same as fill, so internal lines disappear */
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+
 
 .center {
     margin-left: auto;

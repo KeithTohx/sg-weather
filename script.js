@@ -6,229 +6,110 @@ let formatDay = days[currentDate.getDay()];
 let formatDate = currentDate.getDate() + " " + months[currentDate.getMonth()] + " " + currentDate.getFullYear();
 $("#currentDate").html(`Welcome! Today is ${formatDay}, ${formatDate}.`);
 
+/* --- DRAW SG MAP --- */
+const W = 1000, H = 750;
+const wrapper = document.getElementById('map');
+const svg = d3.select('#svg');
+const contents = {};
 
-/* --- BUTTON ACTIONS --- */
-const aq_btn = document.getElementById("aq_btn")
-aq_btn.addEventListener("click", function(){
-    if (aq_btn.textContent == "More details >") {
-        $("#air_quality").show()
-        $("#weather_forecast").hide()
-        $("#aq_btn").html("Close >")
-        $("#wf_btn").html("More details >")
-    }
-    else if (aq_btn.textContent == "Close >") {
-        $("#air_quality").hide()
-        $("#weather_forecast").hide()
-        $("#aq_btn").html("More details >")
-    }
-    
-    $("#psi_24hr").css('background', '#ffffff')
-    $("#pm25_1hr").css('background', '#ffffff')
-    $("#24hr_weather").css('background', '#ffffff')
-    $("#4day_outlook").css('background', '#ffffff')
-    $("#period1").css('background', '#ffffff')
-    $("#period2").css('background', '#ffffff')
-    $("#period3").css('background', '#ffffff')
-    
-    $("#pm25").hide();
-    $("#psi").hide();
-    $("#periodregion").hide();
-    $("#weather").hide();
-    $("#outlook").hide();
-    
-});
-
-const wf_btn = document.getElementById("wf_btn")
-wf_btn.addEventListener("click", function(){
-
-    if (wf_btn.textContent == "More details >") {
-        $("#air_quality").hide()
-        $("#weather_forecast").show()
-        $("#aq_btn").html("More details >")
-        $("#wf_btn").html("Close >")
-    }
-    else if (wf_btn.textContent == "Close >") {
-        $("#air_quality").hide()
-        $("#weather_forecast").hide()
-        $("#wf_btn").html("More details >")
-    }
-
-    $("#psi_24hr").css('background', '#ffffff')
-    $("#pm25_1hr").css('background', '#ffffff')
-    $("#24hr_weather").css('background', '#ffffff')
-    $("#4day_outlook").css('background', '#ffffff')
-    $("#period1").css('background', '#ffffff')
-    $("#period2").css('background', '#ffffff')
-    $("#period3").css('background', '#ffffff')
-
-    $("#pm25").hide();
-    $("#psi").hide();
-    $("#periodregion").hide();
-    $("#weather").hide();
-    $("#outlook").hide();
-});
-
-
-
-/* --- Pollutant Standards Index (PSI) --- */
-
-var settings_psi = {
-    "url": "https://api-open.data.gov.sg/v2/real-time/api/psi",
-    "method": "GET",
-    "timeout": 0,
+// Which planning areas belong to which region
+const REGIONS = {
+  'CENTRAL': { color: '#fde68a', areas: [
+    'BISHAN', 'BUKIT TIMAH', 'GEYLANG', 'KALLANG', 'MARINE PARADE', 'NEWTON',
+    'NOVENA', 'ORCHARD', 'RIVER VALLEY', 'ROCHOR', 'TANGLIN', 'TOA PAYOH'] },
+  'SOUTH': { color: '#fbcfe8', areas: [
+    'BUKIT MERAH', 'DOWNTOWN CORE', 'MARINA EAST', 'MARINA SOUTH', 'MUSEUM',
+    'OUTRAM', 'QUEENSTOWN', 'SINGAPORE RIVER', 'SOUTHERN ISLANDS', 'STRAITS VIEW'] },
+  'EAST': { color: '#bbf7d0', areas: [
+    'BEDOK', 'CHANGI', 'CHANGI BAY', 'PASIR RIS', 'PAYA LEBAR', 'TAMPINES'] },
+  'NORTH': { color: '#bfdbfe', areas: [
+    'CENTRAL WATER CATCHMENT', 'LIM CHU KANG', 'MANDAI', 'SEMBAWANG', 'SIMPANG',
+    'SUNGEI KADUT', 'WOODLANDS', 'YISHUN', 'ANG MO KIO', 'HOUGANG', 'PUNGGOL', 
+    'SELETAR', 'SENGKANG', 'SERANGOON'] },
+  'WEST': { color: '#fed7aa', areas: [
+    'BOON LAY', 'BUKIT BATOK', 'BUKIT PANJANG', 'CHOA CHU KANG', 'CLEMENTI',
+    'JURONG EAST', 'JURONG WEST', 'PIONEER', 'TENGAH', 'TUAS', 'WESTERN ISLANDS',
+    'WESTERN WATER CATCHMENT'] },
 };
-  
-$.ajax(settings_psi).done(function (response) {
 
-    var psi_time = (response.data.items[0].updatedTimestamp).split("T")
-    $("#title_time").append("Air Quality as at " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
+// Islands would drag the box position away from the mainland, so skip them
+const IGNORE_FOR_CENTRE = ['SOUTHERN ISLANDS', 'WESTERN ISLANDS', 'NORTH-EASTERN ISLANDS'];
 
-    var psi_west = response.data.items[0].readings.psi_twenty_four_hourly.west
-    var psi_east = response.data.items[0].readings.psi_twenty_four_hourly.east
-    var psi_central = response.data.items[0].readings.psi_twenty_four_hourly.central
-    var psi_south = response.data.items[0].readings.psi_twenty_four_hourly.south
-    var psi_north = response.data.items[0].readings.psi_twenty_four_hourly.north
-    
-    var psi_values = [psi_west, psi_east, psi_central, psi_south, psi_north]
-    var max = Math.max(...psi_values)
-    var min = Math.min(...psi_values)
-    var psi_range = min + " - " + max
-    $("#psi_range").append(psi_range)
-
-    var psi_desc = getPSIDescriptor(max)
-    $("#psi_desc").append("(" + psi_desc + ")")
-
-
-    const psi_24hr = document.getElementById("psi_24hr")
-    psi_24hr.addEventListener("click", function(){
-        $("#psi").show()
-        $("#pm25").hide()
-        $("#psi_24hr").css('background', '#ffffff')
-        $("#pm25_1hr").css('background', '#aaaaaa')
-
-        $("#psi_time").html("");
-        $("#psi_west").html("");
-        $("#psi_east").html("");
-        $("#psi_central").html("");
-        $("#psi_south").html("");
-        $("#psi_north").html("");
-
-        $("#psi_time").append("Last Updated: " + psi_time[0] + " " + (psi_time[1]).split(":")[0] + (psi_time[1]).split(":")[1] + "hrs");
-
-        $("#psi_west").append(psi_west);
-        $("#psi_east").append(psi_east);
-        $("#psi_central").append(psi_central);
-        $("#psi_south").append(psi_south);
-        $("#psi_north").append(psi_north);
-
-        $("#psi_west").css('color', getPSIColour(psi_west));
-        $("#psi_east").css('color', getPSIColour(psi_east));
-        $("#psi_central").css('color', getPSIColour(psi_central));
-        $("#psi_south").css('color', getPSIColour(psi_south));
-        $("#psi_north").css('color', getPSIColour(psi_north));
-
-    })
-
-});
-
-function getPSIColour(psi_value) {
-    if (psi_value <= 100)
-        return "green"
-    else if (psi_value <= 200)
-        return "rgb(250, 200, 0)"
-    else if (psi_value <= 300)
-        return "darkorange"
-    else return "red"
-}
-function getPSIDescriptor(psi_value) {
-    if (psi_value <= 100)
-        return "Good to Moderate"
-    else if (psi_value <= 200)
-        return "Unhealthy"
-    else if (psi_value <= 300)
-        return "Very Unhealthy"
-    else return "Hazardous"
-}
-
-
-
-/* --- PM2.5 --- */
-
-var settings_pm25 = {
-    "url": "https://api-open.data.gov.sg/v2/real-time/api/pm25",
-    "method": "GET",
-    "timeout": 0,
+// Box offsets from the computed centre, in % of map width (x) and height (y).
+// +x moves right, +y moves down.
+const nudge = {
+  'NORTH':      { x: 2,  y: -12 },   // up, away from the centre of the island
+  'EAST':       { x: 3,  y: -2  },   // right and down, towards Changi
+  'WEST':       { x: -1, y: -4.5  },   // left, out into Jurong
+  'CENTRAL':    { x: -2,  y: -9 },   // up, so it doesn't sit on South
+  'SOUTH':      { x: 3.5,  y: 6  },   // down, towards the southern coast
 };
-  
-$.ajax(settings_pm25).done(function (response) {
 
-    var air_time = (response.data.items[0].updatedTimestamp).split("T")
-
-    var air_west = response.data.items[0].readings.pm25_one_hourly.west
-    var air_east = response.data.items[0].readings.pm25_one_hourly.east
-    var air_central = response.data.items[0].readings.pm25_one_hourly.central
-    var air_south = response.data.items[0].readings.pm25_one_hourly.south
-    var air_north = response.data.items[0].readings.pm25_one_hourly.north
-
-    var pm25_values = [air_west, air_east, air_central, air_south, air_north]
-    var max = Math.max(...pm25_values)
-    var min = Math.min(...pm25_values)
-    var pm25_range = min + " - " + max
-    $("#pm25_range").append(pm25_range)
-
-    var pm25_desc = getPM25Descriptor(max)
-    $("#pm25_desc").append("(" + pm25_desc + ")")
-
-    const pm25_1hr = document.getElementById("pm25_1hr")
-    pm25_1hr.addEventListener("click", function(){
-        $("#pm25").show()
-        $("#psi").hide()
-        $("#pm25_1hr").css('background', '#ffffff')
-        $("#psi_24hr").css('background', '#aaaaaa')
-
-        $("#air_time").html("");
-        $("#air_west").html("");
-        $("#air_east").html("");
-        $("#air_central").html("");
-        $("#air_south").html("");
-        $("#air_north").html("");
-
-        $("#air_time").append("Last Updated: " + air_time[0] + " " + (air_time[1]).split(":")[0] + (air_time[1]).split(":")[1] + "hrs");
-
-        $("#air_west").append(air_west);
-        $("#air_east").append(air_east);
-        $("#air_central").append(air_central);
-        $("#air_south").append(air_south);
-        $("#air_north").append(air_north);
-
-        $("#air_west").css('color', getPM25Colour(air_west));
-        $("#air_east").css('color', getPM25Colour(air_east));
-        $("#air_central").css('color', getPM25Colour(air_central));
-        $("#air_south").css('color', getPM25Colour(air_south));
-        $("#air_north").css('color', getPM25Colour(air_north));
-    })
-});
-
-function getPM25Colour(pm25_value) {
-    if (pm25_value <= 55)
-        return "green"
-    else if (pm25_value <= 150)
-        return "rgb(250, 200, 0)"
-    else if (pm25_value <= 250)
-        return "darkorange"
-    else return "red"
-}
-function getPM25Descriptor(pm25_value) {
-    if (pm25_value <= 55)
-        return "Normal"
-    else if (pm25_value <= 150)
-        return "Elevated"
-    else if (pm25_value <= 250)
-        return "High"
-    else return "Very High"
+// Build area name -> region lookup
+const areaToRegion = {};
+for (const [region, cfg] of Object.entries(REGIONS)) {
+    cfg.areas.forEach(a => (areaToRegion[a] = region));
 }
 
+fetch('resources/MasterPlan2019PlanningAreaBoundaryNoSea.geojson')
+    .then(r => r.json())
+    .then(draw)
+    .catch(err => console.error("Failed to load data:", err));
 
+function draw(geo) {
+    const projection = d3.geoIdentity().reflectY(true).fitSize([W, H], geo);
+    const path = d3.geoPath(projection);
+
+    // 1. Draw every planning area, coloured by its region
+    svg.selectAll('path')
+        .data(geo.features)
+        .join('path')
+        .attr('class', 'area')
+        .attr('d', path)
+        .append('title');
+        // .text(f => `${getArea(f)} (${areaToRegion[getArea(f)] || 'unassigned'})`);
+
+    // 2. One box per region, placed at the centre of its planning areas
+    for (const [region, cfg] of Object.entries(REGIONS)) {
+        const group = {
+            type: 'FeatureCollection',
+            features: geo.features.filter(f => {
+                const a = getArea(f);
+                return cfg.areas.includes(a) && !IGNORE_FOR_CENTRE.includes(a);
+            }),
+        };
+        const [cx, cy] = path.centroid(group);
+        const n = nudge[region] || { x: 0, y: 0 };
+
+        const box = document.createElement('div');
+        box.className = 'region-box';
+        box.dataset.region = region;
+        box.style.left = (cx / W * 100 + n.x) + '%';
+        box.style.top  = (cy / H * 100 + n.y) + '%';
+        box.innerHTML = `<p>${region}</p><div class="content"></div>`;
+        wrapper.appendChild(box);
+        contents[region] = box.querySelector('.content');
+    }
+};
+
+// Name of a planning area; handles both property layouts
+function getArea(f) {
+    const p = f.properties;
+    if (p.PLN_AREA_N) return p.PLN_AREA_N.toUpperCase();
+    const m = /<th>PLN_AREA_N<\/th>\s*<td>(.*?)<\/td>/i.exec(p.Description || '');
+    return m ? m[1].toUpperCase() : '';
+}
+
+function addData(region, text, element) {
+    const line = document.createElement(element);
+    line.textContent = text;
+    if (contents[region].children.length >= 1) {
+        while (contents[region].hasChildNodes())
+            contents[region].removeChild(contents[region].firstChild);
+    }
+    if (contents[region].children.length < 1)
+        contents[region].appendChild(line);
+}
 
 
 /* --- 24-hr WEATHER --- */
@@ -261,19 +142,6 @@ $.ajax(settings_weather).done(function (response) {
     $("#wind").append(wind_direction, ", ", wind_low, " - ", wind_high, "km/h");
     $("#weather_time").append("Last Updated: " + weather_time[0] + " " + (weather_time[1]).split(":")[0] + (weather_time[1]).split(":")[1] + "hrs");
 
-    const weather24hr = document.getElementById("24hr_weather")
-    weather24hr.addEventListener("click", function(){
-        $("#weather").show()
-        $("#outlook").hide()
-
-        $("#24hr_weather").css('background', '#ffffff')
-        $("#4day_outlook").css('background', '#aaaaaa')
-        $("#period1").css('background', '#ffffff')
-        $("#period2").css('background', '#ffffff')
-        $("#period3").css('background', '#ffffff')
-
-        $("#periodregion").hide();
-    });
 
     // Display time periods
     var period1 = (response.data.records[0].periods[0].timePeriod.text)
@@ -288,17 +156,12 @@ $.ajax(settings_weather).done(function (response) {
     time1.addEventListener("click", function(){
         var code = 0 
         $("#periodregion").show()
-        $("#period1").css('background', '#ffffff')
+        $("#period1").css('background', 'beige')
         $("#period2").css('background', '#aaaaaa')
         $("#period3").css('background', '#aaaaaa')
 
         $("#period").html("");
         $("#time").html("");
-        $("#west").html("");
-        $("#east").html("");
-        $("#central").html("");
-        $("#south").html("");
-        $("#north").html("");
 
         // display data based on input
         var period = (response.data.records[0].periods[code].timePeriod.text)
@@ -312,11 +175,11 @@ $.ajax(settings_weather).done(function (response) {
         var south = response.data.records[0].periods[code].regions.south.text
         var north = response.data.records[0].periods[code].regions.north.text
 
-        $("#west").append(west);
-        $("#east").append(east);
-        $("#central").append(central);
-        $("#south").append(south);
-        $("#north").append(north);
+        addData('NORTH', north, 'p');
+        addData('SOUTH', south, 'p');
+        addData('EAST', east, 'p');
+        addData('WEST', west, 'p');
+        addData('CENTRAL', central, 'p');
     })
 
     const time2 = document.getElementById("period2")
@@ -324,16 +187,11 @@ $.ajax(settings_weather).done(function (response) {
         var code = 1 
         $("#periodregion").show()
         $("#period1").css('background', '#aaaaaa')
-        $("#period2").css('background', '#ffffff')
+        $("#period2").css('background', 'beige')
         $("#period3").css('background', '#aaaaaa')
 
         $("#period").html("");
         $("#time").html("");
-        $("#west").html("");
-        $("#east").html("");
-        $("#central").html("");
-        $("#south").html("");
-        $("#north").html("");
 
         // display data based on input
         var period = (response.data.records[0].periods[code].timePeriod.text)
@@ -347,11 +205,11 @@ $.ajax(settings_weather).done(function (response) {
         var south = response.data.records[0].periods[code].regions.south.text
         var north = response.data.records[0].periods[code].regions.north.text
 
-        $("#west").append(west);
-        $("#east").append(east);
-        $("#central").append(central);
-        $("#south").append(south);
-        $("#north").append(north);
+        addData('NORTH', north, 'p');
+        addData('SOUTH', south, 'p');
+        addData('EAST', east, 'p');
+        addData('WEST', west, 'p');
+        addData('CENTRAL', central, 'p');
     })
 
     const time3 = document.getElementById("period3")
@@ -360,15 +218,10 @@ $.ajax(settings_weather).done(function (response) {
         $("#periodregion").show()
         $("#period1").css('background', '#aaaaaa')
         $("#period2").css('background', '#aaaaaa')
-        $("#period3").css('background', '#ffffff')
+        $("#period3").css('background', 'beige')
 
         $("#period").html("");
         $("#time").html("");
-        $("#west").html("");
-        $("#east").html("");
-        $("#central").html("");
-        $("#south").html("");
-        $("#north").html("");
 
         // display data based on input
         var period = (response.data.records[0].periods[code].timePeriod.text)
@@ -382,11 +235,11 @@ $.ajax(settings_weather).done(function (response) {
         var south = response.data.records[0].periods[code].regions.south.text
         var north = response.data.records[0].periods[code].regions.north.text
 
-        $("#west").append(west);
-        $("#east").append(east);
-        $("#central").append(central);
-        $("#south").append(south);
-        $("#north").append(north);
+        addData('NORTH', north, 'p');
+        addData('SOUTH', south, 'p');
+        addData('EAST', east, 'p');
+        addData('WEST', west, 'p');
+        addData('CENTRAL', central, 'p');
     })
 
 });
@@ -417,111 +270,105 @@ $.ajax(settings_outlook).done(function (response) {
     var outlook_time = (response.data.records[0].updatedTimestamp).split("T")
     $("#outlook_time").append("Last Updated: " + outlook_time[0] + " " + (outlook_time[1]).split(":")[0] + (outlook_time[1]).split(":")[1] + "hrs");
 
-    const outlook4day = document.getElementById("4day_outlook")
-    outlook4day.addEventListener("click", function(){
-        $("#outlook").show()
-        $("#weather").hide()
+    $("#outlook").show()
+    $("#weather").hide()
 
-        $("#4day_outlook").css('background', '#ffffff')
-        $("#24hr_weather").css('background', '#aaaaaa')
-        $("#period1").css('background', '#ffffff')
-        $("#period2").css('background', '#ffffff')
-        $("#period3").css('background', '#ffffff')
+    $("#4day_outlook").css('background', '#ffffff')
+    $("#24hr_weather").css('background', '#aaaaaa')
 
-        $("#day1").html("");
-        $("#day2").html("");
-        $("#day3").html("");
-        $("#day4").html("");
-        $("#forecast1").html("");
-        $("#forecast2").html("");
-        $("#forecast3").html("");
-        $("#forecast4").html("");
-        $("#forecast_summary1").html("");
-        $("#forecast_summary2").html("");
-        $("#forecast_summary3").html("");
-        $("#forecast_summary4").html("");
-        $("#temp1").html("");
-        $("#temp2").html("");
-        $("#temp3").html("");
-        $("#temp4").html("");
-        $("#humidity1").html("");
-        $("#humidity2").html("");
-        $("#humidity3").html("");
-        $("#humidity4").html("");
-        $("#wind1").html("");
-        $("#wind2").html("");
-        $("#wind3").html("");
-        $("#wind4").html("");
+    $("#day1").html("");
+    $("#day2").html("");
+    $("#day3").html("");
+    $("#day4").html("");
+    $("#forecast1").html("");
+    $("#forecast2").html("");
+    $("#forecast3").html("");
+    $("#forecast4").html("");
+    $("#forecast_summary1").html("");
+    $("#forecast_summary2").html("");
+    $("#forecast_summary3").html("");
+    $("#forecast_summary4").html("");
+    $("#temp1").html("");
+    $("#temp2").html("");
+    $("#temp3").html("");
+    $("#temp4").html("");
+    $("#humidity1").html("");
+    $("#humidity2").html("");
+    $("#humidity3").html("");
+    $("#humidity4").html("");
+    $("#wind1").html("");
+    $("#wind2").html("");
+    $("#wind3").html("");
+    $("#wind4").html("");
 
-        var day1 = response.data.records[0].forecasts[0].day
-        $("#day1").append(day1);
-        var day2 = response.data.records[0].forecasts[1].day
-        $("#day2").append(day2);
-        var day3 = response.data.records[0].forecasts[2].day
-        $("#day3").append(day3);
-        var day4 = response.data.records[0].forecasts[3].day
-        $("#day4").append(day4);
+    var day1 = response.data.records[0].forecasts[0].day
+    $("#day1").append(day1);
+    var day2 = response.data.records[0].forecasts[1].day
+    $("#day2").append(day2);
+    var day3 = response.data.records[0].forecasts[2].day
+    $("#day3").append(day3);
+    var day4 = response.data.records[0].forecasts[3].day
+    $("#day4").append(day4);
 
-        var forecast1 = response.data.records[0].forecasts[0].forecast.text
-        $("#forecast1").append(forecast1);
-        var forecast2 = response.data.records[0].forecasts[1].forecast.text
-        $("#forecast2").append(forecast2);
-        var forecast3 = response.data.records[0].forecasts[2].forecast.text
-        $("#forecast3").append(forecast3);
-        var forecast4 = response.data.records[0].forecasts[3].forecast.text
-        $("#forecast4").append(forecast4);
+    var forecast1 = response.data.records[0].forecasts[0].forecast.text
+    $("#forecast1").append(forecast1);
+    var forecast2 = response.data.records[0].forecasts[1].forecast.text
+    $("#forecast2").append(forecast2);
+    var forecast3 = response.data.records[0].forecasts[2].forecast.text
+    $("#forecast3").append(forecast3);
+    var forecast4 = response.data.records[0].forecasts[3].forecast.text
+    $("#forecast4").append(forecast4);
 
-        var forecast_summary1 = response.data.records[0].forecasts[0].forecast.summary
-        $("#forecast_summary1").append(forecast_summary1);
-        var forecast_summary2 = response.data.records[0].forecasts[1].forecast.summary
-        $("#forecast_summary2").append(forecast_summary2);
-        var forecast_summary3 = response.data.records[0].forecasts[2].forecast.summary
-        $("#forecast_summary3").append(forecast_summary3);
-        var forecast_summary4 = response.data.records[0].forecasts[3].forecast.summary
-        $("#forecast_summary4").append(forecast_summary4);
+    var forecast_summary1 = response.data.records[0].forecasts[0].forecast.summary
+    $("#forecast_summary1").append(forecast_summary1);
+    var forecast_summary2 = response.data.records[0].forecasts[1].forecast.summary
+    $("#forecast_summary2").append(forecast_summary2);
+    var forecast_summary3 = response.data.records[0].forecasts[2].forecast.summary
+    $("#forecast_summary3").append(forecast_summary3);
+    var forecast_summary4 = response.data.records[0].forecasts[3].forecast.summary
+    $("#forecast_summary4").append(forecast_summary4);
 
-        var temp1_low = response.data.records[0].forecasts[0].temperature.low + "°C"
-        var temp1_high = response.data.records[0].forecasts[0].temperature.low + "°C"
-        $("#temp1").append(temp1_low, " - ", temp1_high);
-        var temp2_low = response.data.records[0].forecasts[1].temperature.low + "°C"
-        var temp2_high = response.data.records[0].forecasts[1].temperature.low + "°C"
-        $("#temp2").append(temp2_low, " - ", temp2_high);
-        var temp3_low = response.data.records[0].forecasts[2].temperature.low + "°C"
-        var temp3_high = response.data.records[0].forecasts[2].temperature.low + "°C"
-        $("#temp3").append(temp3_low, " - ", temp3_high);
-        var temp4_low = response.data.records[0].forecasts[3].temperature.low + "°C"
-        var temp4_high = response.data.records[0].forecasts[3].temperature.low + "°C"
-        $("#temp4").append(temp4_low, " - ", temp4_high);
+    var temp1_low = response.data.records[0].forecasts[0].temperature.low + "°C"
+    var temp1_high = response.data.records[0].forecasts[0].temperature.high + "°C"
+    $("#temp1").append(temp1_low, " - ", temp1_high);
+    var temp2_low = response.data.records[0].forecasts[1].temperature.low + "°C"
+    var temp2_high = response.data.records[0].forecasts[1].temperature.high + "°C"
+    $("#temp2").append(temp2_low, " - ", temp2_high);
+    var temp3_low = response.data.records[0].forecasts[2].temperature.low + "°C"
+    var temp3_high = response.data.records[0].forecasts[2].temperature.high + "°C"
+    $("#temp3").append(temp3_low, " - ", temp3_high);
+    var temp4_low = response.data.records[0].forecasts[3].temperature.low + "°C"
+    var temp4_high = response.data.records[0].forecasts[3].temperature.high + "°C"
+    $("#temp4").append(temp4_low, " - ", temp4_high);
 
-        var humidity1_low = response.data.records[0].forecasts[0].relativeHumidity.low + "%"
-        var humidity1_high = response.data.records[0].forecasts[0].relativeHumidity.low + "%"
-        $("#humidity1").append(humidity1_low, " - ", humidity1_high);
-        var humidity2_low = response.data.records[0].forecasts[1].relativeHumidity.low + "%"
-        var humidity2_high = response.data.records[0].forecasts[1].relativeHumidity.low + "%"
-        $("#humidity2").append(humidity2_low, " - ", humidity2_high);
-        var humidity3_low = response.data.records[0].forecasts[2].relativeHumidity.low + "%"
-        var humidity3_high = response.data.records[0].forecasts[2].relativeHumidity.low + "%"
-        $("#humidity3").append(humidity3_low, " - ", humidity3_high);
-        var humidity4_low = response.data.records[0].forecasts[3].relativeHumidity.low + "%"
-        var humidity4_high = response.data.records[0].forecasts[3].relativeHumidity.low + "%"
-        $("#humidity4").append(humidity4_low, " - ", humidity4_high);
+    var humidity1_low = response.data.records[0].forecasts[0].relativeHumidity.low + "%"
+    var humidity1_high = response.data.records[0].forecasts[0].relativeHumidity.high + "%"
+    $("#humidity1").append(humidity1_low, " - ", humidity1_high);
+    var humidity2_low = response.data.records[0].forecasts[1].relativeHumidity.low + "%"
+    var humidity2_high = response.data.records[0].forecasts[1].relativeHumidity.high + "%"
+    $("#humidity2").append(humidity2_low, " - ", humidity2_high);
+    var humidity3_low = response.data.records[0].forecasts[2].relativeHumidity.low + "%"
+    var humidity3_high = response.data.records[0].forecasts[2].relativeHumidity.high + "%"
+    $("#humidity3").append(humidity3_low, " - ", humidity3_high);
+    var humidity4_low = response.data.records[0].forecasts[3].relativeHumidity.low + "%"
+    var humidity4_high = response.data.records[0].forecasts[3].relativeHumidity.high + "%"
+    $("#humidity4").append(humidity4_low, " - ", humidity4_high);
 
-        var wind1 = response.data.records[0].forecasts[0].wind.direction
-        var wind1_low = response.data.records[0].forecasts[0].wind.speed.low
-        var wind1_high = response.data.records[0].forecasts[0].wind.speed.low 
-        $("#wind1").append(wind1, ", ", wind1_low, " - ", wind1_high, "km/h");
-        var wind2 = response.data.records[0].forecasts[1].wind.direction
-        var wind2_low = response.data.records[0].forecasts[1].wind.speed.low 
-        var wind2_high = response.data.records[0].forecasts[1].wind.speed.low 
-        $("#wind2").append(wind2, ", ", wind2_low, " - ", wind2_high, "km/h");
-        var wind3 = response.data.records[0].forecasts[2].wind.direction
-        var wind3_low = response.data.records[0].forecasts[2].wind.speed.low 
-        var wind3_high = response.data.records[0].forecasts[2].wind.speed.low
-        $("#wind3").append(wind3, ", ", wind3_low, " - ", wind3_high, "km/h");
-        var wind4 = response.data.records[0].forecasts[3].wind.direction
-        var wind4_low = response.data.records[0].forecasts[3].wind.speed.low 
-        var wind4_high = response.data.records[0].forecasts[3].wind.speed.low
-        $("#wind4").append(wind4, ", ", wind4_low, " - ", wind4_high, "km/h");
+    var wind1 = response.data.records[0].forecasts[0].wind.direction
+    var wind1_low = response.data.records[0].forecasts[0].wind.speed.low
+    var wind1_high = response.data.records[0].forecasts[0].wind.speed.high 
+    $("#wind1").append(wind1, ", ", wind1_low, " - ", wind1_high, "km/h");
+    var wind2 = response.data.records[0].forecasts[1].wind.direction
+    var wind2_low = response.data.records[0].forecasts[1].wind.speed.low 
+    var wind2_high = response.data.records[0].forecasts[1].wind.speed.high 
+    $("#wind2").append(wind2, ", ", wind2_low, " - ", wind2_high, "km/h");
+    var wind3 = response.data.records[0].forecasts[2].wind.direction
+    var wind3_low = response.data.records[0].forecasts[2].wind.speed.low 
+    var wind3_high = response.data.records[0].forecasts[2].wind.speed.high
+    $("#wind3").append(wind3, ", ", wind3_low, " - ", wind3_high, "km/h");
+    var wind4 = response.data.records[0].forecasts[3].wind.direction
+    var wind4_low = response.data.records[0].forecasts[3].wind.speed.low 
+    var wind4_high = response.data.records[0].forecasts[3].wind.speed.high
+    $("#wind4").append(wind4, ", ", wind4_low, " - ", wind4_high, "km/h");
 
-    });
 });
