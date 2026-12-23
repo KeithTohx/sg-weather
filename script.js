@@ -57,6 +57,8 @@ fetch('resources/MasterPlan2019PlanningAreaBoundaryNoSea.geojson')
     .catch(err => console.error("Failed to load data:", err));
 
 function draw(geo) {
+    displayRemarks();
+    
     const projection = d3.geoIdentity().reflectY(true).fitSize([W, H], geo);
     const path = d3.geoPath(projection);
 
@@ -109,6 +111,11 @@ function addData(region, text, element) {
     }
     if (contents[region].children.length < 1)
         contents[region].appendChild(line);
+}
+
+function displayRemarks() {
+    $("#remarks").html(`
+        Weather forecast data are retrieved from NEA via data.gov.sg <br>`);
 }
 
 
