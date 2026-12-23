@@ -1,17 +1,11 @@
-# Singapore Weather and Haze Application
+# Weather in Singapore
 
-This application provides information of Singapore's air quality and weather forecast. Air quality refers to the Pollutant Standards Index (PSI) and PM2.5 readings.
+This application provides information on Singapore's weather forecast. 
 
 ## Features
-- Real-time information of air quality and weather forecast
-    - PSI and PM2.5 : updates every 15 minutes
-    - 24-hour Weather Forecast : updates every 6 hours
-- Detailed presentation of information
-    - View 24-hour PSI and 1-hour PM2.5 readings for 5 regions (North, South, East, West, Central)
-        - PSI readings are differentiated using colours
-    - View air quality reading descriptors
-    - View weather forecast for 3 time periods (Morning, Afternoon, Night)
-    - View 4-day weather outlook
+- View 24 hour weather forecast for 3 time periods (Morning, Afternoon, Night)
+- View 4-day weather outlook
+- Link to website for Singapore's air quality and haze situation
 
 ## Usage
 Access the application website via this [link](https://keithtohx.github.io/sg-weather/).
@@ -21,8 +15,8 @@ This website was developed using HTML, CSS and JavaScript.
 
 All data presented in this website are retrieved from Singapore's open data portal (https://data.gov.sg)
 
-The following APIs were used:
-- Pollutant Standards Index (PSI)
-- PM2.5
-- 24-hour Weather Forecast
-
+- The following APIs were used:
+    - 24-hour Weather Forecast
+    - 4-day Weather Forecast
+- The following dataset was used:
+    - URA - Master Plan 2019 Subzone Boundary (No Sea) (GEOJSON)
