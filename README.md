@@ -16,7 +16,7 @@ This website was developed using HTML, CSS and JavaScript.
 All data presented in this website are retrieved from Singapore's open data portal (https://data.gov.sg)
 
 - The following APIs were used:
-    - 24-hour Weather Forecast
-    - 4-day Weather Forecast
+    - NEA - 24-hour Weather Forecast
+    - NEA - 4-day Weather Forecast
 - The following dataset was used:
     - URA - Master Plan 2019 Subzone Boundary (No Sea) (GEOJSON)
